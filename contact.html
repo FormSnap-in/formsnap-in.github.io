@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — FormSnap Support &amp; Feedback</title>
+  <meta name="description" content="Get in touch with the FormSnap team for exam preset requests, bug reports, or general feedback.">
+  <meta name="theme-color" content="#040508">
+  <meta property="og:title" content="Contact FormSnap — Support &amp; Feedback">
+  <meta property="og:description" content="Reach out to suggest a new exam photo preset, report an issue, or share feedback with FormSnap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <canvas id="fluid-bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="FormSnap Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="#00F5D4" stroke-width="2.1" stroke-linecap="round"/>
+              <rect x="8" y="8" width="8" height="8" rx="2" fill="#00F5D4"/>
+            </svg>
+          </span>
+          <span>Form<span class="brand-accent">Snap</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link">Tools</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link active">Contact</a>
+          <a href="privacy.html" class="nav-link">Privacy</a>
+        </nav>
+        <div class="nav-actions">
+          <span class="nav-pill"><span class="status-dot"></span>100% Local</span>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="nav-link">Tools</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link active">Contact Us</a>
+      <a href="privacy.html" class="nav-link">Privacy Policy &amp; Terms</a>
+    </nav>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-badge"><span class="status-dot"></span>Support &amp; Feedback</div>
+          <h1>Contact FormSnap</h1>
+          <p>Need a new exam preset, spotted a bug, or have a suggestion to make FormSnap faster? Drop us a note anytime.</p>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="contact-grid">
+          <div class="glass-card contact-card">
+            <h2 style="font-family:var(--font-display);font-size:1.35rem;color:#fff;margin-bottom:6px;">Send a Message</h2>
+            <p class="text-sm text-muted" style="margin-bottom:20px;">Please do not attach or paste sensitive IDs or personal photos—just tell us how we can help.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="control-group">
+                <label class="control-label" for="contact-name"><span>Your Name</span></label>
+                <input type="text" id="contact-name" class="field-input" placeholder="e.g. Riya Patel" required>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="contact-email"><span>Email Address</span></label>
+                <input type="email" id="contact-email" class="field-input" placeholder="you@example.com" required>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="contact-message"><span>Message</span></label>
+                <textarea id="contact-message" class="field-textarea" rows="5" placeholder="Tell us about the exam preset, device issue, or suggestion…" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Send Message</button>
+            </form>
+
+            <div id="contact-success" class="alert-success" role="status" aria-live="polite">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+              <div>
+                <strong>Message received!</strong> Thank you for reaching out to FormSnap. For urgent queries or direct email replies, you can also write to us at <a href="mailto:support@formsnap.app" style="color:#00F5D4;text-decoration:underline;">support@formsnap.app</a>.
+              </div>
+            </div>
+          </div>
+
+          <aside class="glass-card contact-card">
+            <h2 style="font-family:var(--font-display);font-size:1.2rem;color:#fff;margin-bottom:14px;">Direct Support</h2>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Support Email</h3>
+                <a href="mailto:support@formsnap.app">support@formsnap.app</a>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Response Window</h3>
+                <p>Typically within 24–48 business hours.</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Demo Notice</h3>
+                <p>This contact form runs purely client-side and confirms your submission immediately without storing files. Replace the form endpoint or use the email above once deployed with your backend.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="brand">
+              <span class="brand-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="#00F5D4" stroke-width="2.1" stroke-linecap="round"/>
+                  <rect x="8" y="8" width="8" height="8" rx="2" fill="#00F5D4"/>
+                </svg>
+              </span>
+              <span>Form<span class="brand-accent">Snap</span></span>
+            </a>
+            <p>Instant, 100% private browser-based toolkit for exam photos, signatures, Name &amp; Date strips, PDF merging, and image conversion.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Tools</h4>
+            <ul class="footer-links">
+              <li><a href="index.html#resizer">Photo &amp; Signature Resizer</a></li>
+              <li><a href="index.html#name-date">Name &amp; Date Maker</a></li>
+              <li><a href="index.html#pdf-tools">Image to PDF &amp; Merger</a></li>
+              <li><a href="index.html#converter">Format Converter</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul class="footer-links">
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="index.html#how-it-works">How It Works</a></li>
+              <li><a href="index.html#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Legal &amp; Share</h4>
+            <ul class="footer-links">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="privacy.html#terms">Terms of Service</a></li>
+              <li><a href="privacy.html#cookies">Cookie &amp; Ad Notice</a></li>
+            </ul>
+            <button type="button" class="btn btn-glass btn-sm mt-12" data-action="share-tool">Share This Tool</button>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FormSnap. All rights reserved.</span>
+          <span class="mono" style="color:var(--emerald);">● 100% Client-Side Processing</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/fluid-bg.js"></script>
+  <script src="assets/js/common.js"></script>
+</body>
+</html>

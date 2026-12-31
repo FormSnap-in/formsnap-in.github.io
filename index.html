@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormSnap — Free Exam Photo &amp; Signature Resizer (20KB, 50KB) &amp; PDF Maker</title>
+  <meta name="description" content="Format exam photos (20KB–50KB), signatures (10KB–20KB), SSC/UPSC Name &amp; Date strips, multi-image PDFs, merged PDFs, and JPG/PNG/WebP images directly in your browser. 100% private, zero server uploads.">
+  <meta name="keywords" content="exam photo resizer, 20kb to 50kb photo compressor, signature resizer 10kb to 20kb, MHT-CET photo size, JEE photo resizer, SSC name and date on photo, image to pdf maker, merge pdf free, browser only pdf toolkit">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#040508">
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FormSnap">
+  <meta property="og:title" content="FormSnap — Free Exam Photo &amp; Signature Resizer (20KB, 50KB) &amp; PDF Maker">
+  <meta property="og:description" content="Resize MHT-CET, JEE, SSC &amp; UPSC photos (20KB–50KB), signatures (10KB–20KB), add Name &amp; Date strips, merge PDFs, and convert images 100% locally in your browser — zero uploads.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FormSnap — Free Exam Photo &amp; Signature Resizer &amp; PDF Maker">
+  <meta name="twitter:description" content="100% private browser-only exam photo, signature, Name &amp; Date strip, PDF maker, and image converter. Zero server uploads.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FormSnap",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free client-side toolkit to resize exam photos (20KB–50KB), signatures (10KB–20KB), add Name & Date strips, convert images to PDF, merge PDFs, and convert image formats with zero server uploads."
+  }
+  </script>
+</head>
+<body>
+  <!-- Live WebGL Liquid Chrome & Emerald Magnetic Fluid Background -->
+  <canvas id="fluid-bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <div class="site-shell">
+    <!-- Sticky Frosted-Glass Header -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="FormSnap Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="#00F5D4" stroke-width="2.1" stroke-linecap="round"/>
+              <rect x="8" y="8" width="8" height="8" rx="2" fill="url(#fsLogoGrad)"/>
+              <defs>
+                <linearGradient id="fsLogoGrad" x1="8" y1="8" x2="16" y2="16" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFFFFF"/>
+                  <stop offset="0.55" stop-color="#00F5D4"/>
+                  <stop offset="1" stop-color="#00BBF9"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span>Form<span class="brand-accent">Snap</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link active">Tools</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="privacy.html" class="nav-link">Privacy</a>
+        </nav>
+
+        <div class="nav-actions">
+          <span class="nav-pill" title="All files stay strictly inside your browser memory">
+            <span class="status-dot"></span>100% Local
+          </span>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="nav-link active">Tools</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+      <a href="privacy.html" class="nav-link">Privacy Policy &amp; Terms</a>
+    </nav>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-badge">
+            <span class="status-dot"></span>
+            Zero Server Uploads &bull; Offline Ready
+          </div>
+          <h1 class="hero-title">
+            Format Exam Photos, Signatures &amp; PDFs in Seconds — <span class="chrome-text">100% Private</span>
+          </h1>
+          <p class="hero-subtitle">
+            Precision resizing for <strong>20KB–50KB passport photos</strong>, <strong>10KB–20KB signatures</strong>, SSC/UPSC Name &amp; Date strips, PDF merging, and format conversion—running strictly inside your browser.
+          </p>
+
+          <!-- Prominent Share FormSnap Bar -->
+          <div class="share-bar" role="region" aria-label="Share FormSnap">
+            <span class="share-bar-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              Share FormSnap
+            </span>
+            <div class="share-bar-actions">
+              <button type="button" class="btn btn-glass btn-sm" data-action="copy-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy Link
+              </button>
+              <button type="button" class="btn btn-whatsapp btn-sm" data-action="share-whatsapp">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm5.78 14.12c-.24.67-1.41 1.29-1.94 1.37-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.1.98 2.03 1.28 2.32 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.36Z"/>
+                </svg>
+                Share on WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="exam-chip-row" aria-label="Supported exam standards">
+            <span class="exam-chip">MHT-CET</span>
+            <span class="exam-chip">JEE Main</span>
+            <span class="exam-chip">NEET UG</span>
+            <span class="exam-chip">SSC CGL / CHSL</span>
+            <span class="exam-chip">UPSC CSE</span>
+            <span class="exam-chip">GATE &amp; CAT</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Interactive Toolkit Workspace -->
+      <section id="tool-workspace" class="workspace-section">
+        <div class="container">
+          <!-- Smooth 4-Tool Tab Switcher -->
+          <div class="tool-tabs" role="tablist" aria-label="FormSnap Tools">
+            <button type="button" class="tool-tab active" role="tab" aria-selected="true" aria-controls="panel-resizer" data-tab="resizer">
+              <span class="tool-tab-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+                  <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+                </svg>
+              </span>
+              <span class="tool-tab-meta">
+                <span class="tool-tab-title">Photo &amp; Signature</span>
+                <span class="tool-tab-sub">Crop &amp; 10–50KB</span>
+              </span>
+            </button>
+
+            <button type="button" class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-name-date" data-tab="name-date">
+              <span class="tool-tab-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <line x1="3" y1="15" x2="21" y2="15"></line>
+                  <circle cx="12" cy="9" r="2.5"></circle>
+                </svg>
+              </span>
+              <span class="tool-tab-meta">
+                <span class="tool-tab-title">Name &amp; Date Strip</span>
+                <span class="tool-tab-sub">SSC / UPSC / CET</span>
+              </span>
+            </button>
+
+            <button type="button" class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-pdf-tools" data-tab="pdf-tools">
+              <span class="tool-tab-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </span>
+              <span class="tool-tab-meta">
+                <span class="tool-tab-title">PDF Maker &amp; Merge</span>
+                <span class="tool-tab-sub">Images &amp; 2+ PDFs</span>
+              </span>
+            </button>
+
+            <button type="button" class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-converter" data-tab="converter">
+              <span class="tool-tab-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </span>
+              <span class="tool-tab-meta">
+                <span class="tool-tab-title">Format Converter</span>
+                <span class="tool-tab-sub">JPG / PNG / WebP</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- ===============================================================
+               TOOL 1: Exam Photo & Signature Resizer + Interactive Cropper
+               =============================================================== -->
+          <div id="panel-resizer" class="glass-card tool-panel active" role="tabpanel">
+            <div class="tool-header">
+              <div>
+                <h2>Exam Photo &amp; Signature Resizer + Aspect Cropper</h2>
+                <p>Crop with locked exam ratios, dial in exact KB limits (20KB–50KB or 10KB–20KB), and compare Before vs. After quality live.</p>
+              </div>
+              <span class="tool-badge">Client-Side Canvas</span>
+            </div>
+
+            <div class="tool-grid">
+              <!-- Left: Upload & Interactive Cropper -->
+              <div>
+                <div id="r-dropzone" class="dropzone">
+                  <input type="file" id="r-file-input" accept="image/jpeg,image/png,image/webp" aria-label="Upload photo or signature">
+                  <div class="dropzone-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="dropzone-title">Drop your photo or signature here</div>
+                  <div class="dropzone-hint">Supports JPG, PNG, or WebP &bull; Never leaves your device</div>
+                  <div class="dropzone-actions">
+                    <span class="btn btn-primary btn-sm">Choose File</span>
+                    <button type="button" id="r-sample-photo" class="btn btn-ghost btn-sm">Try Sample Photo</button>
+                    <button type="button" id="r-sample-sig" class="btn btn-ghost btn-sm">Try Sample Signature</button>
+                  </div>
+                </div>
+
+                <div id="r-editor" class="hidden">
+                  <div class="cropper-stage">
+                    <div class="cropper-canvas-wrap">
+                      <img id="r-source-img" class="cropper-source-img" alt="Source image to crop" draggable="false">
+                      <div id="r-crop-box" class="crop-box" role="application" aria-label="Interactive crop box">
+                        <span class="crop-grid-line crop-grid-v1"></span>
+                        <span class="crop-grid-line crop-grid-v2"></span>
+                        <span class="crop-grid-line crop-grid-h1"></span>
+                        <span class="crop-grid-line crop-grid-h2"></span>
+                        <span class="crop-handle nw" data-handle="nw"></span>
+                        <span class="crop-handle ne" data-handle="ne"></span>
+                        <span class="crop-handle sw" data-handle="sw"></span>
+                        <span class="crop-handle se" data-handle="se"></span>
+                        <span id="r-crop-badge" class="crop-badge">3.5cm × 4.5cm</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex-row mt-12" style="justify-content: space-between;">
+                    <span class="text-sm text-muted">Drag inside box to move &bull; Drag corners to resize</span>
+                    <button type="button" id="r-reset-btn" class="btn btn-ghost btn-sm">Change Image</button>
+                  </div>
+                </div>
+
+                <!-- Live Before vs. After Preview -->
+                <div class="compare-grid">
+                  <div class="preview-card">
+                    <div class="preview-card-top">
+                      <span class="preview-tag">Before (Original)</span>
+                      <span id="r-before-kb" class="preview-kb">—</span>
+                    </div>
+                    <div class="preview-img-box">
+                      <img id="r-before-img" alt="Original preview">
+                    </div>
+                    <div class="preview-meta">
+                      <span id="r-before-dim">—</span>
+                      <span id="r-before-fmt">—</span>
+                    </div>
+                  </div>
+
+                  <div class="preview-card after">
+                    <div class="preview-card-top">
+                      <span class="preview-tag">After (Exam Ready)</span>
+                      <span id="r-after-kb" class="preview-kb">—</span>
+                    </div>
+                    <div class="preview-img-box">
+                      <img id="r-after-img" alt="Compressed output preview">
+                    </div>
+                    <div class="preview-meta">
+                      <span id="r-after-dim">—</span>
+                      <span id="r-after-fmt">JPG</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="r-status" class="status-banner hidden" aria-live="polite"></div>
+              </div>
+
+              <!-- Right: Presets & Controls -->
+              <div class="glass-subpanel">
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>1. Aspect Ratio Lock</span>
+                  </div>
+                  <div class="segmented">
+                    <button type="button" class="seg-btn active" data-r-aspect="passport">Passport<br><small>3.5×4.5cm</small></button>
+                    <button type="button" class="seg-btn" data-r-aspect="signature">Signature<br><small>3.5×1.5cm</small></button>
+                    <button type="button" class="seg-btn" data-r-aspect="free">Free Crop<br><small>Any Ratio</small></button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>2. 1-Click Exam Presets</span>
+                  </div>
+                  <div class="preset-grid">
+                    <button type="button" class="preset-btn active" data-r-preset="cet-photo">
+                      <strong>MHT-CET / JEE Photo</strong>
+                      <span>20 KB – 50 KB &bull; 3.5×4.5cm</span>
+                    </button>
+                    <button type="button" class="preset-btn" data-r-preset="signature">
+                      <strong>Exam Signature</strong>
+                      <span>10 KB – 20 KB &bull; 3.5×1.5cm</span>
+                    </button>
+                    <button type="button" class="preset-btn" data-r-preset="custom">
+                      <strong>Custom Target KB</strong>
+                      <span>Slider: 5 – 500 KB</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>3. Target KB Limit</span>
+                    <span id="r-kb-val" class="control-value">42 KB (20–50 KB)</span>
+                  </div>
+                  <input type="range" id="r-kb-slider" class="range-slider" min="20" max="50" step="1" value="42" aria-label="Target file size in KB">
+                </div>
+
+                <div class="control-group">
+                  <label class="toggle-row">
+                    <span>Guarantee minimum KB for strict portals</span>
+                    <input type="checkbox" id="r-pad-min" checked>
+                  </label>
+                </div>
+
+                <div class="control-group">
+                  <button type="button" id="r-download-btn" class="btn btn-primary btn-lg btn-block" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download Resized JPG
+                  </button>
+                </div>
+
+                <p class="text-sm text-muted mt-12">
+                  Tip: Clean signatures on bright white paper sometimes compress under 10KB. Keeping the minimum-KB guard enabled pads with harmless standard JPEG metadata so portals never reject your file.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TOOL 2: Name & Date on Passport Photo Maker
+               =============================================================== -->
+          <div id="panel-name-date" class="glass-card tool-panel" role="tabpanel">
+            <div class="tool-header">
+              <div>
+                <h2>Name &amp; Date on Passport Photo Maker</h2>
+                <p>Adds a sharp, centered white strip with bold black candidate name and Date of Photo matching Indian SSC, UPSC, and MHT-CET guidelines.</p>
+              </div>
+              <span class="tool-badge">SSC / UPSC Ready</span>
+            </div>
+
+            <div class="tool-grid balanced">
+              <div class="glass-subpanel">
+                <div class="control-group">
+                  <div id="d-dropzone" class="dropzone" style="padding: 26px 18px;">
+                    <input type="file" id="d-file-input" accept="image/jpeg,image/png,image/webp" aria-label="Upload passport photo">
+                    <div class="dropzone-title">Upload Passport Photo</div>
+                    <div class="dropzone-hint">JPG, PNG, or WebP &bull; Auto-fitted to 3.5cm × 4.5cm</div>
+                    <div class="dropzone-actions">
+                      <span class="btn btn-primary btn-sm">Choose Photo</span>
+                      <button type="button" id="d-sample-btn" class="btn btn-ghost btn-sm">Try Sample Photo</button>
+                    </div>
+                  </div>
+                  <button type="button" id="d-change-btn" class="btn btn-glass btn-sm hidden">Change Photo</button>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="d-name-input"><span>Candidate Full Name</span></label>
+                  <input type="text" id="d-name-input" class="field-input" placeholder="e.g. AARAV SHARMA" maxlength="48">
+                </div>
+
+                <div class="field-row cols-2 control-group">
+                  <div>
+                    <label class="control-label" for="d-date-input"><span>Date of Photo</span></label>
+                    <input type="date" id="d-date-input" class="field-input">
+                  </div>
+                  <div>
+                    <label class="control-label" for="d-date-format"><span>Date Style</span></label>
+                    <select id="d-date-format" class="field-select">
+                      <option value="dmy-dash">DD-MM-YYYY (15-03-2026)</option>
+                      <option value="dmy-slash">DD/MM/YYYY (15/03/2026)</option>
+                      <option value="d-mon-y">DD MON YYYY (15 MAR 2026)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="control-group" style="display:flex; flex-direction:column; gap:8px;">
+                  <label class="toggle-row">
+                    <span>Auto-capitalize candidate name</span>
+                    <input type="checkbox" id="d-uppercase" checked>
+                  </label>
+                  <label class="toggle-row">
+                    <span>Include "DOP:" prefix before date</span>
+                    <input type="checkbox" id="d-prefix-dop" checked>
+                  </label>
+                  <label class="toggle-row">
+                    <span>Compress under 50KB (20–50KB exam range)</span>
+                    <input type="checkbox" id="d-under-50" checked>
+                  </label>
+                </div>
+
+                <button type="button" id="d-download-btn" class="btn btn-primary btn-lg btn-block" disabled>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Download Photo with Name &amp; Date
+                </button>
+              </div>
+
+              <div class="dop-preview-stage">
+                <canvas id="d-canvas" class="dop-canvas" width="413" height="531" aria-label="Live preview of passport photo with name and date strip"></canvas>
+                <div id="d-output-info" class="tool-badge">Waiting for photo&hellip;</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TOOL 3: Multi-Image to PDF & PDF Merger
+               =============================================================== -->
+          <div id="panel-pdf-tools" class="glass-card tool-panel" role="tabpanel">
+            <div class="tool-header">
+              <div>
+                <h2>Multi-Image to PDF &amp; PDF Merger</h2>
+                <p>Combine handwritten assignment photos or certificates into a single PDF, or merge 2+ existing PDFs right inside your browser using jsPDF &amp; pdf-lib.</p>
+              </div>
+              <span class="tool-badge">jsPDF + pdf-lib</span>
+            </div>
+
+            <div class="control-group" style="max-width: 440px;">
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-pdf-mode="images">Images &rarr; Single PDF</button>
+                <button type="button" class="seg-btn" data-pdf-mode="merge">Merge 2+ PDFs</button>
+              </div>
+            </div>
+
+            <!-- Mode A: Images to PDF -->
+            <div id="pdf-mode-images">
+              <div class="tool-grid">
+                <div>
+                  <div id="p-img-drop" class="dropzone">
+                    <input type="file" id="p-img-input" accept="image/jpeg,image/png,image/webp" multiple aria-label="Upload multiple images for PDF">
+                    <div class="dropzone-icon">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                      </svg>
+                    </div>
+                    <div class="dropzone-title">Add multiple photos or scanned pages</div>
+                    <div class="dropzone-hint">Select JPG, PNG, or WebP files &bull; Drag or use arrows to reorder pages</div>
+                    <div class="dropzone-actions">
+                      <span class="btn btn-primary btn-sm">Add Images</span>
+                    </div>
+                  </div>
+                  <div class="flex-row mt-12" style="justify-content: space-between;">
+                    <span id="p-img-count" class="text-sm mono text-muted">No images added yet</span>
+                    <button type="button" id="p-img-clear" class="btn btn-danger-ghost btn-sm" disabled>Clear All</button>
+                  </div>
+                  <div id="p-img-list" class="file-queue" aria-live="polite"></div>
+                </div>
+
+                <div class="glass-subpanel">
+                  <div class="control-group">
+                    <label class="control-label" for="p-page-size"><span>Page Size</span></label>
+                    <select id="p-page-size" class="field-select">
+                      <option value="a4" selected>A4 (210 × 297 mm)</option>
+                      <option value="letter">US Letter (8.5 × 11 in)</option>
+                      <option value="fit">Fit to Image Dimensions</option>
+                    </select>
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label" for="p-orientation"><span>Orientation</span></label>
+                    <select id="p-orientation" class="field-select">
+                      <option value="auto" selected>Auto (match each image)</option>
+                      <option value="p">Portrait</option>
+                      <option value="l">Landscape</option>
+                    </select>
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label" for="p-margin"><span>Page Margin</span></label>
+                    <select id="p-margin" class="field-select">
+                      <option value="0">None (Full Bleed)</option>
+                      <option value="8" selected>Compact (8 mm)</option>
+                      <option value="16">Standard (16 mm)</option>
+                    </select>
+                  </div>
+                  <button type="button" id="p-img-build" class="btn btn-primary btn-lg btn-block" disabled>
+                    Create &amp; Download PDF
+                  </button>
+                  <div id="p-img-progress" class="progress-wrap">
+                    <div class="progress-track"><div id="p-img-progress-fill" class="progress-fill"></div></div>
+                    <div id="p-img-progress-text" class="progress-text"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode B: Merge Existing PDFs -->
+            <div id="pdf-mode-merge" class="hidden">
+              <div class="tool-grid">
+                <div>
+                  <div id="p-merge-drop" class="dropzone">
+                    <input type="file" id="p-merge-input" accept="application/pdf,.pdf" multiple aria-label="Upload PDF files to merge">
+                    <div class="dropzone-icon">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <path d="M12 18v-6"></path>
+                        <path d="M9 15h6"></path>
+                      </svg>
+                    </div>
+                    <div class="dropzone-title">Drop 2 or more PDF files to combine</div>
+                    <div class="dropzone-hint">Marksheets, ID proofs, admit cards &bull; Reorder before merging</div>
+                    <div class="dropzone-actions">
+                      <span class="btn btn-primary btn-sm">Add PDF Files</span>
+                    </div>
+                  </div>
+                  <div class="flex-row mt-12" style="justify-content: space-between;">
+                    <span id="p-merge-count" class="text-sm mono text-muted">Add 2 or more PDF files to merge</span>
+                    <button type="button" id="p-merge-clear" class="btn btn-danger-ghost btn-sm" disabled>Clear All</button>
+                  </div>
+                  <div id="p-merge-list" class="file-queue" aria-live="polite"></div>
+                </div>
+
+                <div class="glass-subpanel">
+                  <h3 style="font-family:var(--font-display);font-size:1.05rem;color:#fff;margin-bottom:8px;">Merge Summary</h3>
+                  <p class="text-sm text-muted mb-12">
+                    Your PDFs are parsed and stitched together using <code>pdf-lib</code> inside browser memory—preserving original vector text, signatures, and page clarity without uploading a single byte.
+                  </p>
+                  <button type="button" id="p-merge-build" class="btn btn-primary btn-lg btn-block" disabled>
+                    Merge &amp; Download PDF
+                  </button>
+                  <div id="p-merge-progress" class="progress-wrap">
+                    <div class="progress-track"><div id="p-merge-progress-fill" class="progress-fill"></div></div>
+                    <div id="p-merge-progress-text" class="progress-text"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TOOL 4: Instant Image Format Converter (JPG / PNG / WebP)
+               =============================================================== -->
+          <div id="panel-converter" class="glass-card tool-panel" role="tabpanel">
+            <div class="tool-header">
+              <div>
+                <h2>Instant Image Format Converter</h2>
+                <p>Convert single or multiple images cleanly between JPG, PNG, and WebP with transparency fill control and 1-click download.</p>
+              </div>
+              <span class="tool-badge">JPG &harr; PNG &harr; WebP</span>
+            </div>
+
+            <div class="tool-grid">
+              <div>
+                <div id="c-dropzone" class="dropzone">
+                  <input type="file" id="c-file-input" accept="image/jpeg,image/png,image/webp" multiple aria-label="Upload images to convert">
+                  <div class="dropzone-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="17 1 21 5 17 9"></polyline>
+                      <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                      <polyline points="7 23 3 19 7 15"></polyline>
+                      <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                  </div>
+                  <div class="dropzone-title">Drop JPG, PNG, or WebP images</div>
+                  <div class="dropzone-hint">Supports batch conversion &bull; Instant client-side output</div>
+                  <div class="dropzone-actions">
+                    <span class="btn btn-primary btn-sm">Choose Images</span>
+                  </div>
+                </div>
+
+                <div id="c-list" class="file-queue" aria-live="polite"></div>
+              </div>
+
+              <div class="glass-subpanel">
+                <input type="hidden" id="c-format" value="jpeg">
+                <div class="control-group">
+                  <div class="control-label"><span>Convert To Format</span></div>
+                  <div class="segmented">
+                    <button type="button" class="seg-btn active" data-c-fmt="jpeg">JPG</button>
+                    <button type="button" class="seg-btn" data-c-fmt="png">PNG</button>
+                    <button type="button" class="seg-btn" data-c-fmt="webp">WebP</button>
+                  </div>
+                </div>
+
+                <div id="c-quality-wrap" class="control-group">
+                  <div class="control-label">
+                    <span>Output Quality</span>
+                    <span id="c-quality-val" class="control-value">90%</span>
+                  </div>
+                  <input type="range" id="c-quality" class="range-slider" min="20" max="100" value="90" aria-label="Output image quality">
+                </div>
+
+                <div id="c-bg-wrap" class="control-group">
+                  <label class="toggle-row">
+                    <span>Background fill (for transparent PNG/WebP)</span>
+                    <input type="color" id="c-bg-color" value="#FFFFFF" style="width:36px;height:28px;border:none;background:none;cursor:pointer;">
+                  </label>
+                </div>
+
+                <div class="control-group" style="display:flex;flex-direction:column;gap:8px;">
+                  <button type="button" id="c-download-all" class="btn btn-primary btn-lg btn-block" disabled>
+                    Download All Converted
+                  </button>
+                  <button type="button" id="c-clear-btn" class="btn btn-danger-ghost btn-block" disabled>
+                    Clear List
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Metrics Strip -->
+      <section class="container" style="padding-bottom: 20px;">
+        <div class="trust-strip">
+          <div class="glass-card lift stat-card">
+            <div class="stat-value">0 KB</div>
+            <div class="stat-label">Data Uploaded to Servers</div>
+          </div>
+          <div class="glass-card lift stat-card">
+            <div class="stat-value">10–50 KB</div>
+            <div class="stat-label">Exact Exam KB Precision</div>
+          </div>
+          <div class="glass-card lift stat-card">
+            <div class="stat-value">4-in-1</div>
+            <div class="stat-label">Photo, Strip, PDF &amp; Convert</div>
+          </div>
+          <div class="glass-card lift stat-card">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Free &amp; Watermark-Free</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 350-Word Privacy & How It Works Guide -->
+      <section class="content-section" id="how-it-works">
+        <div class="container">
+          <article class="glass-card guide-card">
+            <span class="section-eyebrow">Privacy Architecture</span>
+            <h2>How FormSnap Works &amp; Why Browser-Only Processing Protects Your Privacy</h2>
+            <p>
+              Applying for competitive exams like MHT-CET, JEE Main, NEET, SSC, UPSC, GATE, or university admissions should never feel stressful because of rejected file uploads. Most portals demand strict passport dimensions, tiny kilobyte limits such as 20KB to 50KB for photos and 10KB to 20KB for signatures, and a clean white Name and Date strip printed below the portrait. FormSnap simplifies every single requirement inside one fast, free toolkit—without accounts, watermarks, download caps, or paywalls.
+            </p>
+            <p>
+              Unlike traditional online compressors that upload your sensitive documents to remote cloud servers, FormSnap executes <strong>100% locally inside your web browser</strong>. When you select a photograph, signature, marksheet, or PDF, your device's own HTML5 Canvas, JavaScript engine, and open-source libraries (jsPDF and pdf-lib) handle cropping, resizing, compression, text stamping, format conversion, and PDF assembly directly in temporary browser memory. Nothing travels over the internet, nothing is logged, and nothing is ever saved to a database. The instant you close or refresh the tab, all working file data disappears completely.
+            </p>
+            <p>
+              This browser-only architecture provides two major advantages for students and job applicants. First, it protects your personal identity—your face photo, handwritten signature, admit cards, and official certificates stay strictly on your own phone or laptop, eliminating the risk of data leaks, third-party scraping, or accidental cloud retention. Second, it makes FormSnap remarkably fast even on slow campus Wi-Fi, congested cyber cafés, or limited mobile data plans. Because zero megabytes are uploaded or downloaded, resizing a portrait or merging multi-page certificates happens nearly instantaneously, and continues working smoothly offline once loaded.
+            </p>
+            <p>
+              Whether you are cropping a crisp 3.5cm &times; 4.5cm passport photo, generating a bold SSC-ready Name and Date strip, combining handwritten assignment pages into a neat A4 PDF, or converting a transparent PNG into a clean JPG, every step follows a clear visual preview. Check exact original versus compressed kilobytes side by side, confirm your file sits safely inside the official portal range, verify the pixel dimensions before exporting, and download with total confidence—knowing your private documents never left your screen or touched an external server anywhere.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Interactive FAQ Accordion -->
+      <section class="content-section" id="faq">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-eyebrow">Frequently Asked Questions</span>
+            <h2>Exam Photo, Signature &amp; PDF Help</h2>
+            <p>Quick answers to the most common dimension, KB limit, and privacy questions from students.</p>
+          </div>
+
+          <div class="faq-list">
+            <div class="glass-card faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>What are the exact photo and signature dimensions for MHT-CET, JEE Main, and NEET?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>Most Indian entrance exams accept a standard passport photograph sized 3.5cm &times; 4.5cm in JPG format between 20KB and 50KB (some portals like JEE/NEET allow up to 200KB for photos—use the Custom Target KB slider if needed). Signatures are typically 3.5cm &times; 1.5cm in JPG format between 10KB and 20KB on plain white paper. Always verify your latest official exam information bulletin before final submission.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Are my photos, signatures, or PDFs ever uploaded to a FormSnap server?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>No—never. FormSnap has zero file-upload backend. Every image resize, crop, Name &amp; Date stamp, format conversion, and PDF merge happens exclusively inside your own device's browser memory using HTML5 Canvas, jsPDF, and pdf-lib. You can even disconnect your Wi-Fi after loading the page and keep using the photo and converter tools offline.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Why does a portal reject my signature as "too small" (under 10KB)?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>Because a signature consists mostly of pure white background, JPG compression makes it extremely tiny—often just 4KB to 7KB. FormSnap includes a "Guarantee minimum KB for strict portals" option enabled by default. When activated, it maximizes image quality first and, if still below the minimum threshold, inserts harmless standard JPEG comment bytes so your file lands neatly between 10KB and 20KB without losing sharpness.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How should I format the Name and Date of Photo (DOP) strip for SSC or UPSC forms?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>The recommended style is a crisp white rectangular strip placed directly beneath your passport photo with your full name in bold black uppercase letters on the first line and the date the photo was taken on the second line (such as <code>DOP: 15-03-2026</code>). Use FormSnap's Name &amp; Date Strip tool to generate this layout automatically and keep the final JPG under 50KB.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Does FormSnap work properly on Android and iPhone smartphones?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>Yes! FormSnap is engineered mobile-first. Every button, slider, upload area, and interactive crop corner supports smooth touch gestures so you can snap a picture on your phone camera, crop it to passport or signature proportions, compress it to the exact KB range, and upload directly to your exam portal from the same device.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Why is converting a transparent PNG to JPG making my background black in other apps?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>The JPG format does not support transparency, so basic converters replace empty pixels with solid black. FormSnap's Image Format Converter fills transparent regions with pure white (<code>#FFFFFF</code>) by default—and lets you pick any custom background color before exporting.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="brand">
+              <span class="brand-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="#00F5D4" stroke-width="2.1" stroke-linecap="round"/>
+                  <rect x="8" y="8" width="8" height="8" rx="2" fill="#00F5D4"/>
+                </svg>
+              </span>
+              <span>Form<span class="brand-accent">Snap</span></span>
+            </a>
+            <p>Instant, 100% private browser-based toolkit for exam photos, signatures, Name &amp; Date strips, PDF merging, and image conversion. Zero uploads, always free.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Tools</h4>
+            <ul class="footer-links">
+              <li><a href="#resizer" data-open-tab="resizer">Photo &amp; Signature Resizer</a></li>
+              <li><a href="#name-date" data-open-tab="name-date">Name &amp; Date Maker</a></li>
+              <li><a href="#pdf-tools" data-open-tab="pdf-tools">Image to PDF &amp; Merger</a></li>
+              <li><a href="#converter" data-open-tab="converter">Format Converter</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul class="footer-links">
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal &amp; Share</h4>
+            <ul class="footer-links">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="privacy.html#terms">Terms of Service</a></li>
+              <li><a href="privacy.html#cookies">Cookie &amp; Ad Notice</a></li>
+            </ul>
+            <button type="button" class="btn btn-glass btn-sm mt-12" data-action="share-tool">
+              Share This Tool
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 FormSnap. All rights reserved. Built for student privacy.</span>
+          <span class="mono" style="color:var(--emerald);">● 100% Client-Side Processing</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Reliable CDNs for Client-Side PDF Generation & Merging -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+
+  <!-- FormSnap Scripts -->
+  <script src="assets/js/fluid-bg.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/tools.js" defer></script>
+</body>
+</html>
